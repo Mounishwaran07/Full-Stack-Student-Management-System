@@ -1,4 +1,4 @@
-# Student Management REST API
+# Full-Stack Student Management System
 
 A beginner-friendly **Node.js**, **Express.js**, and **MySQL** REST API for managing student records. This project connects directly to your existing `student_management` MySQL database and `students` table without recreating or deleting your data.
 
