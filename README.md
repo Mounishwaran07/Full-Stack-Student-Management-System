@@ -1,256 +1,180 @@
 # Full-Stack Student Management System
 
-A beginner-friendly **Node.js**, **Express.js**, and **MySQL** REST API for managing student records. This project connects directly to your existing `student_management` MySQL database and `students` table without recreating or deleting your data.
+A full-stack web application for managing student records, built using React.js, Node.js, Express.js, and MySQL.
 
----
+The application provides an interface for registering, viewing, updating, deleting, searching, and filtering student records with persistent MySQL database storage.
+
+## Features
+
+- Student registration
+- View all registered students
+- Update student information
+- Delete student records
+- Search students by name or register number
+- Filter students by department and academic year
+- View detailed student information
+- Gender and address management
+- MySQL database integration
+- Data persistence after browser refresh
 
 ## Tech Stack
 
-- **Node.js** — JavaScript runtime environment
-- **Express.js** — Web framework for building REST APIs
-- **MySQL** — Relational database (`student_management`)
-- **mysql2** — MySQL client for Node.js with Promise and connection pool support
-- **dotenv** — Loads sensitive credentials from a `.env` file
-- **cors** — Enables Cross-Origin Resource Sharing
+### Frontend
+- React.js
+- JavaScript
+- HTML5
+- CSS3
+- Vite
 
----
+### Backend
+- Node.js
+- Express.js
+- MySQL
+- mysql2
+- dotenv
+- cors
 
 ## Project Structure
 
 ```text
-Student-Management-API/
-├── config/
-│   └── db.js                  # MySQL connection pool & startup connection test
-├── controllers/
-│   └── studentController.js   # Validation, database queries, and CRUD handlers
-├── routes/
-│   └── studentRoutes.js       # Express routes for /students
-├── .env                       # Your private database credentials (ignored by Git)
-├── .env.example               # Template showing required environment variables
-├── .gitignore                 # Excludes node_modules and .env from Git
-├── package.json               # Project dependencies and scripts
-├── server.js                  # Express app setup and server startup
-└── README.md                  # Setup and API documentation
+Full-Stack-Student-Management-System/
+│
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── services/
+│   │   └── App.jsx
+│   ├── package.json
+│   └── vite.config.js
+│
+├── backend/
+│   ├── config/
+│   ├── controllers/
+│   ├── routes/
+│   ├── .env.example
+│   ├── .gitignore
+│   ├── package.json
+│   └── server.js
+│
+└── README.md
 ```
-
----
 
 ## Prerequisites
 
-1. **Node.js** (v18 or later recommended) and **npm** installed.
-2. **MySQL Server** running locally (or remotely) with your existing database and table:
-   - Database: `student_management`
-   - Table: `students` with columns `id`, `name`, `register_no`, `email`, `phone`, `department`, `academic_year`.
+- Node.js and npm
+- MySQL Server
+- MySQL Workbench
+- Git
 
----
+## Database Configuration
 
-## Step-by-Step Setup
+Database name: `student_management`
 
-### 1. Open the project folder in your terminal
+Table name: `students`
+
+Student fields:
+
+- id
+- name
+- register_no
+- email
+- phone
+- department
+- academic_year
+- gender
+- address
+
+Make sure your MySQL database and students table are configured before starting the application.
+
+## Installation and Setup
+
+### 1. Clone the repository
 
 ```bash
-cd Student-Management-API
+git clone https://github.com/Mounishwaran07/Full-Stack-Student-Management-System.git
+cd Full-Stack-Student-Management-System
 ```
 
-### 2. Install dependencies
+### 2. Configure the Backend
 
 ```bash
+cd backend
 npm install
 ```
 
-This installs `express`, `mysql2`, `dotenv`, `cors`, and `nodemon` (for development auto-restart).
+Create a `.env` file inside the backend folder using `.env.example` as a reference.
 
-### 3. Create your `.env` file
-
-Copy `.env.example` into a new file named `.env`:
-
-```bash
-copy .env.example .env
-```
-
-*(On macOS/Linux, use `cp .env.example .env`.)*
-
-Open `.env` and enter your actual MySQL Workbench connection details:
+Configure your own database credentials:
 
 ```env
-PORT=3000
-
+PORT=5000
 DB_HOST=localhost
 DB_PORT=3306
 DB_USER=root
-DB_PASSWORD=your_actual_mysql_password
+DB_PASSWORD=your_mysql_password
 DB_NAME=student_management
 ```
 
-> **Note:** Never commit `.env` to GitHub. It is already listed in `.gitignore`.
+Never upload your `.env` file to GitHub.
 
-### 4. Start the server
-
-For normal startup:
+Start the backend:
 
 ```bash
 npm start
 ```
 
-For development (auto-restarts when you save code changes):
+Backend URL: `http://localhost:5000`
+
+### 3. Configure the Frontend
+
+Open another terminal:
 
 ```bash
+cd frontend
+npm install
 npm run dev
 ```
 
-If your MySQL credentials are valid, you will see:
+Frontend URL: `http://localhost:5173`
 
-```text
-Connected to MySQL database: student_management
-Server is running on http://localhost:3000
-```
-
----
+Open the frontend URL in your browser to use the application.
 
 ## API Endpoints
 
-Base URL: `http://localhost:3000`
+Base URL: `http://localhost:5000/students`
 
-### 1. Health Check
-- **GET** `/`
-- **Response (`200 OK`)**:
-```json
-{
-  "success": true,
-  "message": "Student Management REST API is running."
-}
-```
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | /students | Get all students |
+| GET | /students/:id | Get student by ID |
+| POST | /students | Register a student |
+| PUT | /students/:id | Update student details |
+| DELETE | /students/:id | Delete a student |
 
-### 2. Register a New Student
-- **POST** `/students`
-- **Request Body (`application/json`)**:
-```json
-{
-  "name": "Aarav Kumar",
-  "register_no": "REG2026001",
-  "email": "aarav.kumar@example.com",
-  "phone": "9876543210",
-  "department": "Computer Science",
-  "academic_year": "2026-2027"
-}
-```
-- **Success Response (`201 Created`)**:
-```json
-{
-  "success": true,
-  "message": "Student registered successfully.",
-  "data": {
-    "id": 1,
-    "name": "Aarav Kumar",
-    "register_no": "REG2026001",
-    "email": "aarav.kumar@example.com",
-    "phone": "9876543210",
-    "department": "Computer Science",
-    "academic_year": "2026-2027"
-  }
-}
-```
-- **Duplicate `register_no` (`409 Conflict`)**:
-```json
-{
-  "success": false,
-  "message": "A student with this register_no already exists."
-}
-```
-- **Validation Error (`400 Bad Request`)**:
-```json
-{
-  "success": false,
-  "message": "Validation failed.",
-  "errors": [
-    "email must be a valid email address."
-  ]
-}
-```
+## Application Workflow
 
-### 3. Get All Students
-- **GET** `/students`
-- **Success Response (`200 OK`)**:
-```json
-{
-  "success": true,
-  "count": 1,
-  "data": [
-    {
-      "id": 1,
-      "name": "Aarav Kumar",
-      "register_no": "REG2026001",
-      "email": "aarav.kumar@example.com",
-      "phone": "9876543210",
-      "department": "Computer Science",
-      "academic_year": "2026-2027"
-    }
-  ]
-}
-```
+1. User opens the React frontend.
+2. Frontend sends HTTP requests to the Express backend.
+3. Backend processes requests through controllers and routes.
+4. MySQL stores and retrieves student information.
+5. Backend sends responses to the frontend.
+6. React updates the displayed student records.
 
-### 4. Get a Student by ID
-- **GET** `/students/:id`
-- **Success Response (`200 OK`)**:
-```json
-{
-  "success": true,
-  "data": {
-    "id": 1,
-    "name": "Aarav Kumar",
-    "register_no": "REG2026001",
-    "email": "aarav.kumar@example.com",
-    "phone": "9876543210",
-    "department": "Computer Science",
-    "academic_year": "2026-2027"
-  }
-}
-```
-- **Invalid ID (`400 Bad Request`)**: Returned if `:id` is not a positive integer (e.g., `/students/abc`).
-- **Not Found (`404 Not Found`)**: Returned if no student exists with that ID.
+## Future Improvements
 
-### 5. Update Student Details
-- **PUT** `/students/:id`
-- **Request Body (`application/json`)** (send all fields or only the fields you want to update):
-```json
-{
-  "phone": "9123456780",
-  "academic_year": "2027-2028"
-}
-```
-- **Success Response (`200 OK`)**:
-```json
-{
-  "success": true,
-  "message": "Student updated successfully.",
-  "data": {
-    "id": 1,
-    "name": "Aarav Kumar",
-    "register_no": "REG2026001",
-    "email": "aarav.kumar@example.com",
-    "phone": "9123456780",
-    "department": "Computer Science",
-    "academic_year": "2027-2028"
-  }
-}
-```
-- **Possible Error Responses**:
-  - `400 Bad Request` — Invalid student ID or invalid field values
-  - `404 Not Found` — Student ID does not exist
-  - `409 Conflict` — Updated `register_no` already belongs to another student
+- User authentication
+- Admin dashboard enhancements
+- Cloud database integration
+- Online deployment
 
-### 6. Delete a Student by ID
-- **DELETE** `/students/:id`
-- **Success Response (`200 OK`)**:
-```json
-{
-  "success": true,
-  "message": "Student deleted successfully.",
-  "data": {
-    "id": 1
-  }
-}
-```
-- **Possible Error Responses**:
-  - `400 Bad Request` — Invalid student ID
-  - `404 Not Found` — Student ID does not exist
+## Author
+
+**Mounishwaran R**
+
+Electronics and Communication Engineering Student
+
+GitHub: [Mounishwaran07](https://github.com/Mounishwaran07)
+
+## License
+
+This project is created for educational and internship purposes.
